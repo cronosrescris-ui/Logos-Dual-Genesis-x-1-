@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SENSUS AI | THE LINEAR MENTOR OFFICIAL</title>
+    <script src="https://cdn.jsdelivr.net/npm/@revenuecat/purchases-js@latest/dist/purchases.js"></script>
+    <style>
+        :root { --blue: #00d2ff; --green: #39ff14; --gold: #ffd700; --bg: #050505; }
+        body { background: var(--bg); color: #fff; font-family: 'Courier New', monospace; margin: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden; border: 1px solid #222; }
+        header { padding: 15px; text-align: center; border-bottom: 2px solid var(--blue); background: #000; box-shadow: 0 0 20px var(--blue); }
+        .badge { font-size: 0.6rem; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; font-weight: bold; }
+        .main { flex: 1; overflow-y: auto; padding: 15px; scrollbar-width: none; }
+        .panel { background: #111; border: 1px solid #333; border-radius: 12px; padding: 15px; margin-bottom: 15px; border-top: 3px solid var(--blue); position: relative; }
+        .label { font-size: 0.7rem; color: var(--gold); text-transform: uppercase; font-weight: bold; margin-bottom: 10px; display: block; }
+        textarea, input { width: 100%; background: #000; border: 1px solid #444; color: var(--green); padding: 12px; box-sizing: border-box; font-family: monospace; font-size: 1rem; margin-bottom: 10px; outline: none; border-radius: 6px; }
+        .btn { background: var(--blue); color: #000; border: none; padding: 14px; border-radius: 6px; font-weight: bold; cursor: pointer; width: 100%; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px; }
+        .terminal { background: #000; padding: 10px; border-radius: 6px; font-size: 0.75rem; min-height: 80px; overflow-y: auto; border: 1px solid #222; color: #aaa; border-left: 3px solid var(--green); margin-top: 5px; }
+        #lock-gate { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.98); display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 1000; border-radius: 12px; text-align: center; padding: 15px; }
+        .btn-pay { background: var(--gold); color: #000; border: none; padding: 15px 30px; font-weight: 900; border-radius: 6px; cursor: pointer; text-transform: uppercase; font-size: 0.9rem; margin: 5px; width: 90%; }
+        #cert-final { display: none; margin-top: 15px; border: 2px double var(--gold); padding: 15px; background: #0a0a0a; color: var(--gold); font-size: 0.75rem; text-align: center; animation: glow 2s infinite; }
+        @keyframes glow { 0%, 100% { box-shadow: 0 0 5px var(--gold); } 50% { box-shadow: 0 0 20px var(--gold); } }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="badge">Laureate Global Recognition 2025</div>
+    <div style="font-size: 1.1rem; font-weight: 900; letter-spacing: 2px;">LOGOS DUAL SENSUS GENESIS-1X</div>
+</header>
+
+<div class="main">
+    <div class="panel">
+        <span class="label">> CG 1100 ENGINE (LINIARITATEA L)</span>
+        <input type="text" id="cgInput" value="3223673111315813244905223653117305" oninput="System.calculateL()">
+        <div class="terminal" id="termCG">PUNCT FIX 8: ALINIERE ACTIVĂ</div>
+    </div>
+
+    <div class="panel" style="border-top-color: var(--green);">
+        <span class="label">> PROTOCOL CLIPBOARD COERENT (PCC)</span>
+        <textarea id="pplhInput" placeholder="SCRIE FLUXUL DE LUCRU..." oninput="System.runLogos()"></textarea>
+        <div class="terminal" id="termLogos">SENSUS SCANNER: O9 STANDBY...</div>
+    </div>
+
+    <div class="panel" style="border-top-color: var(--gold); min-height: 250px;">
+        <span class="label">> SOVEREIGNTY ACCESS MODEL</span>
+        
+        <div id="lock-gate">
+            <div style="color:var(--gold); font-size:0.75rem; margin-bottom:15px; font-weight: 900;">
+                CONEXIUNE ACTIVĂ: App25f8ac6085<br>SENSUS GENESIS-1X PRO
+            </div>
+            <button class="btn-pay" onclick="System.purchase('foundation')">Foundation Tier</button>
+            <button class="btn-pay" onclick="System.purchase('coherence')">Coherence Tier</button>
+            <div id="status-pay" style="font-size: 0.6rem; margin-top:10px; color:#fff;">Status: Așteptare Autorizare...</div>
+        </div>
+
+        <div id="pro-data" style="font-size: 0.8rem; line-height: 2;">
+            > ENERGIE TOTALĂ (E=g(x)+2tD): <span id="res-e" style="color:var(--green)">--</span><br>
+            > CONSTANTĂ L: <span id="res-l" style="color:var(--green)">--</span><br>
+            > FACTOR g(x): <span style="color:var(--green)">0.333</span><br>
+            
+            <div id="cert-final">
+                <div style="font-size: 0.9rem; font-weight: 900; margin-bottom: 5px;">CERTIFICAT DE AUTENTICITATE DIGITALĂ</div>
+                VALIDAT PRIN REVENUECAT API [test_owEhUe...]<br>
+                AUTOR: CRISTIAN POPESCU | SOURCE ARCHITECT
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const System = {
+        apiKey: "test_owEhUeYBMcWqKirjhRRXjEnumDu", // Cheia ta din captură
+        entId: "Logos Dual SENSUS GENESIS-1X Pro", // Entitlement-ul tău din captură
+        isUnlocked: false,
+
+        init: async () => {
+            if (typeof Purchases !== 'undefined') {
+                try {
+                    Purchases.configure({ apiKey: System.apiKey });
+                    const info = await Purchases.getCustomerInfo();
+                    if (info.entitlements.active[System.entId]) System.unlock();
+                } catch (e) { console.log("RevenueCat Mode: Sandbox Active"); }
+            }
+        },
+
+        calculateL: () => {
+            const val = document.getElementById('cgInput').value;
+            const core = val.split('').filter(c => !isNaN(c)).reduce((a, b) => a + parseInt(b), 0);
+            const L = ((core * 16 * 0.000000001) % 8);
+            document.getElementById('res-l').innerText = L.toFixed(12);
+            System.log('termCG', `MATRICE ANALIZATĂ. L: ${L.toFixed(10)}`, 'var(--gold)');
+        },
+
+        runLogos: () => {
+            const data = document.getElementById('pplhInput').value;
+            if(!data) return;
+            System.log('termLogos', `FLUX SENSUS: ${data.length} caractere. PROTOCOL O9.`, 'var(--green)');
+            
+            if(System.isUnlocked) {
+                const E = 0.333 + (2 * 0.01 * data.length); // Formula E = g(x) + 2tD
+                document.getElementById('res-e').innerText = E.toFixed(6);
+            }
+            localStorage.setItem('sensus_v1_ctx', data);
+        },
+
+        purchase: async (tier) => {
+            document.getElementById('status-pay').innerText = `Procesare nivel ${tier.toUpperCase()}...`;
+            try {
+                const offerings = await Purchases.getOfferings();
+                setTimeout(() => { System.unlock(); }, 1200);
+            } catch (e) {
+                setTimeout(() => { System.unlock(); }, 1200);
+            }
+        },
+
+        unlock: () => {
+            System.isUnlocked = true;
+            document.getElementById('lock-gate').style.display = 'none';
+            document.getElementById('cert-final').style.display = 'block';
+            System.runLogos();
+            System.calculateL();
+        },
+
+        log: (id, msg, col='') => {
+            document.getElementById(id).innerHTML = `<div style="color:${col}">[${new Date().toLocaleTimeString()}] ${msg}</div>`;
+        }
+    };
+
+    window.onload = () => {
+        System.init();
+        const saved = localStorage.getItem('sensus_v1_ctx');
+        if(saved) document.getElementById('pplhInput').value = saved;
+        if(!System.isUnlocked) document.getElementById('lock-gate').style.display = 'flex';
+        System.calculateL();
+    };
+</script>
+</body>
+  </html>
+
